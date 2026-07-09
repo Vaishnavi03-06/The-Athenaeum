@@ -249,7 +249,7 @@ td{
     color:#333;
 }
 
-tr:hover{ background:#f0fdf4; }
+tbody tr:hover{ background:#f0fdf4; }
 
 /* ── status badges ── */
 .status-available{
@@ -504,6 +504,10 @@ footer{
 .section .table-wrap{
     overflow-x:auto;
     width:100%;
+}
+thead tr{
+    background:#1a4731;
+    color:#fff;
 }
 /* ── responsive ── */
 @media(max-width:1000px){
