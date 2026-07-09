@@ -84,7 +84,7 @@ include 'header.php';
                 <?php while($b = mysqli_fetch_assoc($availableBooks)): ?>
                     <option value="<?= htmlspecialchars($b['book_id'], ENT_QUOTES) ?>"
                         <?= isset($_GET['book_id']) && $_GET['book_id'] == $b['book_id'] ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($b['book_id'], ENT_QUOTES) ?> — <?= htmlspecialchars($b['title'], ENT_QUOTES) ?>
+                        <?= htmlspecialchars($b['book_id'], ENT_QUOTES) ?> - <?= htmlspecialchars($b['title'], ENT_QUOTES) ?>
                     </option>
                 <?php endwhile; ?>
             </select>

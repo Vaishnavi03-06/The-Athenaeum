@@ -96,7 +96,7 @@ include 'header.php';
             <?php if($fine > 0): ?>
                 <p style="color:#ef4444; font-weight:700; margin-top:8px;">Fine: Rs <?= $fine ?> (Rs 5/day overdue)</p>
             <?php else: ?>
-                <p style="color:#065f46; margin-top:8px;">No fine — returned on time!</p>
+                <p style="color:#065f46; margin-top:8px;">No fine  -returned on time!</p>
             <?php endif; ?>
         </div>
 

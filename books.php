@@ -36,7 +36,7 @@ include 'header.php';
     <div class="alert-success">Book deleted successfully!</div>
 <?php endif; ?>
 <?php if(isset($_GET['error']) && $_GET['error'] == 'issued'): ?>
-    <div class="alert-error">Cannot delete book — some copies are currently issued!</div>
+    <div class="alert-error">Cannot delete book - some copies are currently issued!</div>
 <?php endif; ?>
 <div class="layout">
 

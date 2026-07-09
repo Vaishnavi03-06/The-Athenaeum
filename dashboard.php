@@ -75,7 +75,6 @@ include 'header.php';
                 <p class="no-results">No data yet</p>
             <?php else: ?>
                 <?php
-                $maxCount = null;
                 $booksArr = [];
                 while($b = mysqli_fetch_assoc($mostBorrowed)) $booksArr[] = $b;
                 $maxCount = $booksArr[0]['count'] ?? 1;
@@ -94,28 +93,30 @@ include 'header.php';
 
         <div class="section">
             <h3>Category-wise Inventory</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Category</th>
-                        <th>Books</th>
-                        <th>Copies</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if(mysqli_num_rows($categorywise) == 0): ?>
-                        <tr><td colspan="3" class="no-results">No data yet</td></tr>
-                    <?php else: ?>
-                        <?php while($c = mysqli_fetch_assoc($categorywise)): ?>
+            <div class="table-wrap">
+                <table>
+                    <thead>
                         <tr>
-                            <td><?= htmlspecialchars($c['category'], ENT_QUOTES) ?></td>
-                            <td><?= $c['books'] ?></td>
-                            <td><?= $c['copies'] ?></td>
+                            <th>Category</th>
+                            <th>Books</th>
+                            <th>Copies</th>
                         </tr>
-                        <?php endwhile; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php if(mysqli_num_rows($categorywise) == 0): ?>
+                            <tr><td colspan="3" class="no-results">No data yet</td></tr>
+                        <?php else: ?>
+                            <?php while($c = mysqli_fetch_assoc($categorywise)): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($c['category'], ENT_QUOTES) ?></td>
+                                <td><?= $c['books'] ?></td>
+                                <td><?= $c['copies'] ?></td>
+                            </tr>
+                            <?php endwhile; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     </div>
@@ -125,54 +126,58 @@ include 'header.php';
 
         <div class="section">
             <h3>Monthly Borrowing Statistics</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Month</th>
-                        <th>Books Borrowed</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if(mysqli_num_rows($monthly) == 0): ?>
-                        <tr><td colspan="2" class="no-results">No data yet</td></tr>
-                    <?php else: ?>
-                        <?php while($m = mysqli_fetch_assoc($monthly)): ?>
+            <div class="table-wrap">
+                <table>
+                    <thead>
                         <tr>
-                            <td><?= htmlspecialchars($m['month'], ENT_QUOTES) ?></td>
-                            <td><?= $m['total'] ?></td>
+                            <th>Month</th>
+                            <th>Books Borrowed</th>
                         </tr>
-                        <?php endwhile; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php if(mysqli_num_rows($monthly) == 0): ?>
+                            <tr><td colspan="2" class="no-results">No data yet</td></tr>
+                        <?php else: ?>
+                            <?php while($m = mysqli_fetch_assoc($monthly)): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($m['month'], ENT_QUOTES) ?></td>
+                                <td><?= $m['total'] ?></td>
+                            </tr>
+                            <?php endwhile; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="section">
             <h3>Fine Collection Report</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Member</th>
-                        <th>Book</th>
-                        <th>Fine</th>
-                        <th>Return Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if(mysqli_num_rows($fineReport) == 0): ?>
-                        <tr><td colspan="4" class="no-results">No fines yet</td></tr>
-                    <?php else: ?>
-                        <?php while($f = mysqli_fetch_assoc($fineReport)): ?>
+            <div class="table-wrap">
+                <table>
+                    <thead>
                         <tr>
-                            <td><?= htmlspecialchars($f['member_name'], ENT_QUOTES) ?></td>
-                            <td><?= htmlspecialchars(substr($f['book_title'], 0, 15), ENT_QUOTES) ?>...</td>
-                            <td>Rs <?= $f['fine_amount'] ?></td>
-                            <td><?= htmlspecialchars($f['return_date'], ENT_QUOTES) ?></td>
+                            <th>Member</th>
+                            <th>Book</th>
+                            <th>Fine</th>
+                            <th>Return Date</th>
                         </tr>
-                        <?php endwhile; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php if(mysqli_num_rows($fineReport) == 0): ?>
+                            <tr><td colspan="4" class="no-results">No fines yet</td></tr>
+                        <?php else: ?>
+                            <?php while($f = mysqli_fetch_assoc($fineReport)): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($f['member_name'], ENT_QUOTES) ?></td>
+                                <td><?= htmlspecialchars(substr($f['book_title'], 0, 15), ENT_QUOTES) ?>...</td>
+                                <td>Rs <?= $f['fine_amount'] ?></td>
+                                <td><?= htmlspecialchars($f['return_date'], ENT_QUOTES) ?></td>
+                            </tr>
+                            <?php endwhile; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     </div>
