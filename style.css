@@ -234,7 +234,7 @@ table{
     min-width:600px;
 }
 
-thead tr{ background:#1a4731; color:#fff; }
+thead tr:hover{ background:#0f2a1d; color:#fff; }
 
 th{
     padding:11px 13px;
